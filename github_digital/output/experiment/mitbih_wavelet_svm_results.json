@@ -1,0 +1,428 @@
+{
+  "dataset": {
+    "source": "MIT-BIH Arrhythmia Database via PhysioNet/WFDB",
+    "records_requested": [
+      "100",
+      "101",
+      "106",
+      "108",
+      "114",
+      "200",
+      "207",
+      "217",
+      "233",
+      "234"
+    ],
+    "records_used": [
+      "100",
+      "101",
+      "106",
+      "108",
+      "114",
+      "200",
+      "207",
+      "217",
+      "233",
+      "234"
+    ],
+    "distribution": {
+      "N": 17619,
+      "S": 246,
+      "V": 2612,
+      "Q": 1804,
+      "F": 19
+    },
+    "record_summary": [
+      {
+        "record": "100",
+        "used": true,
+        "lead": "MLII",
+        "fs": 360.0,
+        "beats": 2271,
+        "class_counts": {
+          "N": 2237,
+          "S": 33,
+          "V": 1
+        }
+      },
+      {
+        "record": "101",
+        "used": true,
+        "lead": "MLII",
+        "fs": 360.0,
+        "beats": 1864,
+        "class_counts": {
+          "N": 1859,
+          "Q": 2,
+          "S": 3
+        }
+      },
+      {
+        "record": "106",
+        "used": true,
+        "lead": "MLII",
+        "fs": 360.0,
+        "beats": 2027,
+        "class_counts": {
+          "N": 1507,
+          "V": 520
+        }
+      },
+      {
+        "record": "108",
+        "used": true,
+        "lead": "MLII",
+        "fs": 360.0,
+        "beats": 1762,
+        "class_counts": {
+          "N": 1739,
+          "V": 17,
+          "F": 2,
+          "S": 4
+        }
+      },
+      {
+        "record": "114",
+        "used": true,
+        "lead": "MLII",
+        "fs": 360.0,
+        "beats": 1879,
+        "class_counts": {
+          "N": 1820,
+          "V": 43,
+          "S": 12,
+          "F": 4
+        }
+      },
+      {
+        "record": "200",
+        "used": true,
+        "lead": "MLII",
+        "fs": 360.0,
+        "beats": 2600,
+        "class_counts": {
+          "V": 826,
+          "N": 1742,
+          "S": 30,
+          "F": 2
+        }
+      },
+      {
+        "record": "207",
+        "used": true,
+        "lead": "MLII",
+        "fs": 360.0,
+        "beats": 1859,
+        "class_counts": {
+          "V": 210,
+          "N": 1542,
+          "S": 107
+        }
+      },
+      {
+        "record": "217",
+        "used": true,
+        "lead": "MLII",
+        "fs": 360.0,
+        "beats": 2208,
+        "class_counts": {
+          "Q": 1802,
+          "V": 162,
+          "N": 244
+        }
+      },
+      {
+        "record": "233",
+        "used": true,
+        "lead": "MLII",
+        "fs": 360.0,
+        "beats": 3077,
+        "class_counts": {
+          "N": 2229,
+          "V": 830,
+          "S": 7,
+          "F": 11
+        }
+      },
+      {
+        "record": "234",
+        "used": true,
+        "lead": "MLII",
+        "fs": 360.0,
+        "beats": 2753,
+        "class_counts": {
+          "N": 2700,
+          "S": 50,
+          "V": 3
+        }
+      }
+    ],
+    "lead_rule": "Use MLII when available; otherwise use Lead II-like channel if present.",
+    "window": {
+      "pre_samples": 99,
+      "post_samples": 157,
+      "length": 256,
+      "fs": 360
+    },
+    "aami_labels": [
+      "N",
+      "S",
+      "V",
+      "F",
+      "Q"
+    ]
+  },
+  "feature_extraction": {
+    "wavelet": "db4",
+    "level": 4,
+    "features_per_band": 8,
+    "rr_features": 5,
+    "feature_dim_before_pca": 45
+  },
+  "results": [
+    {
+      "name": "beat-based",
+      "train_size": 1085,
+      "test_size": 680,
+      "train_distribution": {
+        "V": 300,
+        "Q": 300,
+        "S": 172,
+        "N": 300,
+        "F": 13
+      },
+      "test_distribution": {
+        "V": 200,
+        "N": 200,
+        "Q": 200,
+        "S": 74,
+        "F": 6
+      },
+      "train_records": [
+        "100",
+        "101",
+        "106",
+        "108",
+        "114",
+        "200",
+        "207",
+        "217",
+        "233",
+        "234"
+      ],
+      "test_records": [
+        "100",
+        "101",
+        "106",
+        "108",
+        "114",
+        "200",
+        "207",
+        "217",
+        "233",
+        "234"
+      ],
+      "feature_dim_before_pca": 45,
+      "pca_components": 12,
+      "pca_explained_variance_ratio_sum": 0.875745990241167,
+      "svm": {
+        "kernel": "rbf",
+        "C": 10.0,
+        "gamma": "scale",
+        "class_weight": "balanced"
+      },
+      "confusion_matrix": [
+        [
+          193,
+          4,
+          2,
+          1,
+          0
+        ],
+        [
+          7,
+          64,
+          3,
+          0,
+          0
+        ],
+        [
+          5,
+          2,
+          190,
+          2,
+          1
+        ],
+        [
+          2,
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          198
+        ]
+      ],
+      "metrics": {
+        "N": {
+          "Se": 0.965,
+          "+P": 0.9278846153846154,
+          "Sp": 0.96875,
+          "F1": 0.946078431372549,
+          "support": 200
+        },
+        "S": {
+          "Se": 0.8648648648648649,
+          "+P": 0.8767123287671232,
+          "Sp": 0.9851485148514851,
+          "F1": 0.8707482993197279,
+          "support": 74
+        },
+        "V": {
+          "Se": 0.95,
+          "+P": 0.9743589743589743,
+          "Sp": 0.9895833333333334,
+          "F1": 0.9620253164556962,
+          "support": 200
+        },
+        "F": {
+          "Se": 0.3333333333333333,
+          "+P": 0.4,
+          "Sp": 0.9955489614243324,
+          "F1": 0.36363636363636365,
+          "support": 6
+        },
+        "Q": {
+          "Se": 0.99,
+          "+P": 0.9949748743718593,
+          "Sp": 0.9979166666666667,
+          "F1": 0.9924812030075187,
+          "support": 200
+        }
+      },
+      "accuracy": 0.9514705882352941
+    },
+    {
+      "name": "record-based",
+      "train_size": 1032,
+      "test_size": 533,
+      "train_distribution": {
+        "Q": 300,
+        "V": 300,
+        "N": 300,
+        "S": 126,
+        "F": 6
+      },
+      "test_distribution": {
+        "V": 200,
+        "N": 200,
+        "S": 120,
+        "F": 13
+      },
+      "train_records": [
+        "101",
+        "106",
+        "108",
+        "114",
+        "207",
+        "217"
+      ],
+      "test_records": [
+        "100",
+        "200",
+        "233",
+        "234"
+      ],
+      "feature_dim_before_pca": 45,
+      "pca_components": 12,
+      "pca_explained_variance_ratio_sum": 0.8720040893531762,
+      "svm": {
+        "kernel": "rbf",
+        "C": 10.0,
+        "gamma": "scale",
+        "class_weight": "balanced"
+      },
+      "confusion_matrix": [
+        [
+          150,
+          5,
+          21,
+          0,
+          24
+        ],
+        [
+          74,
+          23,
+          17,
+          0,
+          6
+        ],
+        [
+          4,
+          3,
+          191,
+          0,
+          2
+        ],
+        [
+          5,
+          1,
+          4,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "metrics": {
+        "N": {
+          "Se": 0.75,
+          "+P": 0.6437768240343348,
+          "Sp": 0.7507507507507507,
+          "F1": 0.6928406466512702,
+          "support": 200
+        },
+        "S": {
+          "Se": 0.19166666666666668,
+          "+P": 0.71875,
+          "Sp": 0.9782082324455206,
+          "F1": 0.3026315789473684,
+          "support": 120
+        },
+        "V": {
+          "Se": 0.955,
+          "+P": 0.8197424892703863,
+          "Sp": 0.8738738738738738,
+          "F1": 0.8822170900692841,
+          "support": 200
+        },
+        "F": {
+          "Se": 0.07692307692307693,
+          "+P": 1.0,
+          "Sp": 1.0,
+          "F1": 0.14285714285714285,
+          "support": 13
+        },
+        "Q": {
+          "Se": 0.0,
+          "+P": 0.0,
+          "Sp": 0.9362101313320825,
+          "F1": 0.0,
+          "support": 0
+        }
+      },
+      "accuracy": 0.6848030018761726
+    }
+  ],
+  "note": "Small-scale validation experiment; capped stratified samples are used for SVM runtime and results are not clinical-performance conclusions."
+}

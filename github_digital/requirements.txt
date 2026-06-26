@@ -1,0 +1,6 @@
+numpy>=1.26
+scipy>=1.11
+scikit-learn>=1.4
+PyWavelets>=1.5
+wfdb>=4.1
+pytest>=8.0
